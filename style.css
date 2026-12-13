@@ -1,88 +1,58 @@
-/* css é usado para decorar páginas. */
-/* RESET DE CONFIGURAÇÕES GERAIS */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-/* para deixar o site bonito em todos os navegadores  */
 
 body {
-    background-image: url("/assets/image3.png");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+    background-color: #f1f4f8;
+    text-align: center;
+    margin: 0;
+    padding: 30px;
 }
 
-/* significa que tudo que eu escrever dentro so vai afetar o h1 no html. */
-h1{
-    text-align: center; 
-    /* muda onde o texto vai ficar */
-    color: #57563a;
-    /* mudou a cor do título */
-    margin: 20px;
-    /* deu espaço no título */
+header {
+    margin-bottom: 30px;
 }
 
-p,
-.red-text {
-    color: #fff;
-    margin: 10px;
+header img {
+    width: 120px;
 }
 
-hr{
-    max-width: 50%;
-    margin: 0 auto;
+h1 {
+    color: #174b70;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
 }
 
 button {
-  background-color: #57563a;
-  display:block;
-  height:auto;
-  margin: 5px auto;
-  padding: 5px;
-  border-radius: 6px;
-  text-decoration:none
+    padding: 10px 15px;
+    background-color: #0876a8;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
-a{
-    display:block;
-    text-align:center;
-    text-decoration:none;
-    margin: 3px auto;
-    color:#f82121
+button:hover {
+    background-color: #06577c;
 }
 
-/* PERSONALIZAÇÃO DA LISTA. */
-
-    
-
-h2  {
-    color: #49573a;
-    /* mudou a cor do título */
-    margin: 20px;
-    /* deu espaço no título */
-     text-align: center; 
-}
-ol{
-    text-align: center; 
-    color: #fff;
-    margin: 10px;
-}
-
-.input-group{
-    display:flex;
-    gap: 10px;
-    justify-content:center;
-    align-items: center;
-    margin: 20px 0;
-    width: 100%;
-}
-
-input[type="text"]{
-    margin: 0px auto;
-    text-align:center;
+ol {
+    display: inline-block;
+    text-align: left;
+    background-color: white;
+    padding: 25px 45px;
     border-radius: 8px;
-    outline: none;
+    margin-top: 25px;
+}
+
+li {
+    padding: 5px;
+}
+
+a {
+    display: block;
+    margin-top: 20px;
+    color: #0876a8;
 }

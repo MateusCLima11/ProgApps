@@ -1,20 +1,55 @@
-const botaoAdicionar = docmuent.getElementBy.Id('btnAdicionar');
-const campoTexto = docmuent.getElementBy.Id('novoAprovado');
-const lista = docmuent.getElementBy.Id('listaAprovados');
+const campoNome = document.getElementById("novoAprovado");
+const botaoAdicionar = document.getElementById("btnAdicionar");
+const lista = document.getElementById("listaAprovados");
 
-botaoAdicionar.addEventListener('click',function() {
-    const nome = campoTexto.value;
+const listaConsulta = document.getElementById("listaConsulta");
 
-    if(nome.trim() !== "") {
-        const novoItem = document.createElement('li');
-        novoItem.textContent=nome; 
+let aprovados = JSON.parse(localStorage.getItem("aprovados")) || [
+    "Marta",
+    "José",
+    "Maria"
+];
 
+if (botaoAdicionar && campoNome && lista) {
+
+    lista.innerHTML = "";
+
+    aprovados.forEach(function(nome) {
+        const item = document.createElement("li");
+        item.textContent = nome;
+        lista.appendChild(item);
+    });
+
+    botaoAdicionar.addEventListener("click", function() {
+
+        const nome = campoNome.value.trim();
+
+        if (nome === "") {
+            alert("Digite um nome primeiro!");
+            return;
+        }
+
+        aprovados.push(nome);
+
+        localStorage.setItem("aprovados", JSON.stringify(aprovados));
+
+        const novoItem = document.createElement("li");
+        novoItem.textContent = nome;
         lista.appendChild(novoItem);
 
-        campoTexto.value = "";
-        campoTexto.focus();
-    }else{
-        alert("Por favor, Digite um nome.");
-    }
-    
-})
+        campoNome.value = "";
+    });
+}
+
+if (listaConsulta) {
+
+    aprovados.forEach(function(nome) {
+
+        const item = document.createElement("li");
+        item.textContent = nome;
+
+        listaConsulta.appendChild(item);
+
+    });
+
+}
